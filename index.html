@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yeni İl Təbriki 2027</title>
+<meta name="claude:search" content="Azərbaycan dilində interaktiv Yeni il 2027 təbrik səhifəsi. Qar yağan qaranlıq-qızılı fonda adını yazıb 2027 üçün zarafatyana fal alırsan, nəticəni kopyalayır və ya WhatsApp ilə göndərirsən.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#1d1740,#07060f 70%);color:#f7efd9;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;width:100%;max-width:400px}
+.year{font-size:88px;font-weight:800;line-height:1;background:linear-gradient(#fff3bf,#e0a93a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #e0a93a99)}
+h1{font-size:23px;line-height:1.4;margin:14px 0 26px;font-weight:800;text-shadow:0 0 14px #9d6bff}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid #e0a93a88;background:#ffffff10;color:inherit;font:inherit;font-size:16px;text-align:center;margin-bottom:12px}
+button,.btn{display:block;width:100%;padding:15px;border-radius:14px;border:0;font:inherit;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:10px}
+.gold{background:linear-gradient(90deg,#ffd979,#e0a93a);color:#1b1200;box-shadow:0 0 22px #e0a93a66}
+.ghost{background:#ffffff0d;color:#f7efd9;border:1px solid #9d6bff}
+.bar{height:8px;border-radius:8px;background:#ffffff18;overflow:hidden;margin:18px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9d6bff,#ffd979);transition:width 2.4s ease}
+.card{border:1px solid #e0a93a88;border-radius:18px;padding:22px;background:#120e28cc;font-size:18px;line-height:1.55;margin-bottom:16px;box-shadow:0 0 28px #9d6bff44}
+.card b{display:block;color:#ffd979;margin-bottom:10px}
+</style>
+<canvas id="snow"></canvas>
+<main>
+  <div class="year">2027</div>
+  <h1>Mirəli sizi 2027-ci il münasibətilə təbrik edir! 🎄</h1>
+  <section id="start">
+    <input id="name" maxlength="30" placeholder="Adın (istəyə bağlı)" aria-label="Adın">
+    <button class="gold" id="go">2027-də məni nə gözləyir? 🔮</button>
+  </section>
+  <section id="load" hidden aria-live="polite">
+    <p id="status">Sistem 2027-ni hesablayır...</p>
+    <div class="bar"><i id="fill"></i></div>
+  </section>
+  <section id="result" hidden aria-live="polite">
+    <div class="card"><b id="who"></b><span id="text"></span></div>
+    <button class="gold" id="copy">Nəticəni kopyala 📋</button>
+    <a class="btn ghost" id="wa" target="_blank" rel="noopener">Mirəliyə təşəkkür et 💬</a>
+    <button class="ghost" id="again">Yenidən yoxla 🔄</button>
+  </section>
+</main>
+<script>
+const F=[
+"2027-də bütün imtahanların və işlərin error-suz keçəcək. Gözlənilməz bir pul axını da görsənir! 💸",
+"Bu il səni yeni bir şəhər və ya böyük bir səyahət gözləyir. Çamadanı hazır saxla. 🧳",
+"Həyatında \"sistem yenilənməsi\" olacaq: köhnə problemlər silinir, yeni şanslar yüklənir. ⚙️",
+"2027-də arzuların deadline-dan əvvəl yerinə yetəcək. Bu, elmə məlum ilk haldır. ⏱️",
+"Şans serverin 24/7 işləyəcək. Downtime gözlənilmir. 🍀",
+"Yeni dostluqlar qapını döyəcək. Sorğunu qəbul et! 🤝",
+"Bu il yuxu rejimin düzələcək. Ehtimal aşağıdır, amma sistem ümidlidir. 😴",
+"Uzun müddət həll olunmayan bir \"bug\" nəhayət düzələcək. Sevinc 100% yüklənəcək. 🐞",
+"2027-də kimsə sənə gözləmədiyin xoş bir xəbər verəcək. Telefonu səssizdə saxlama. 📱",
+"Zəhmətinin \"output\"-u bu il görünəcək: yeni uğur, yeni səviyyə. 🚀",
+"Bu il pul kisən \"yaddaş dolub\" xəbərdarlığı verəcək. 💰",
+"Gözlədiyin o mesaj nəhayət gələcək. Bildirişləri aç. 💌",
+"2027-də elə bir fürsət çıxacaq ki, \"bəlkə sonra\" demək olmayacaq. 🚪",
+"Yeni bir bacarıq öyrənəcəksən və tezliklə başqalarına məsləhət verəcəksən. 🧠",
+"Telefonunun zaryadı bitsə də, sənin enerjin bitməyəcək. 🔋",
+"Bu il ən yaxşı qərarını gözləmədiyin bir gündə verəcəksən. 🎯",
+"Ailəndə şirin bir xəbərə görə süfrə açılacaq. 🍰",
+"Köhnə bir dostdan \"harda itmisən?\" mesajı gələcək. 👋",
+"2027-də səbrin premium versiyaya keçəcək. 🧘",
+"İdmana başlayacaqsan. Davam hissəsi hələ hesablanır. 🏃",
+"Bir layihən o qədər yaxşı alınacaq ki, özün də təəccüblənəcəksən. 🏆",
+"Bu il sənə \"halal olsun\" deyənlərin sayı kəskin artacaq. 👏",
+"Gülməkdən qarnının ağrıyacağı günlər çox olacaq. 😂",
+"Maaş, təqaüd, hədiyyə: haradansa əlavə gəlir sinyalı tutulur. 📈",
+"Avtobusu tam vaxtında tutacağın bir il olacaq. Təxminən. 🚌",
+"2027-də bir arzunun üstünə \"tamamlandı\" işarəsi qoyacaqsan. ✅",
+"Həyatına enerjini artıran yeni bir insan qoşulacaq. 🌟",
+"Stress səviyyən azalacaq, çay sərfiyyatın isə artacaq. 🫖",
+"Səni narahat edən bir məsələ düşündüyündən asan həll olunacaq. 🔓",
+"Bu il şəkillərin əla çıxacaq. Sistem buna zəmanət verir. 📸"];
+const $=i=>document.getElementById(i);
+let last=-1,msg="";
+const show=id=>["start","load","result"].forEach(s=>$(s).hidden=s!==id);
+function predict(){
+  show("load");$("fill").style.transition="none";$("fill").style.width="0";
+  $("status").textContent="Sistem 2027-ni hesablayır...";
+  void $("fill").offsetWidth;$("fill").style.transition="";$("fill").style.width="100%";
+  setTimeout(()=>$("status").textContent="Ulduzlar analiz edilir... ✨",1200);
+  setTimeout(()=>{
+    let i;do{i=Math.random()*F.length|0}while(i===last);last=i;
+    const n=$("name").value.trim();
+    $("who").textContent=n?n+", sənin 2027 proqnozun:":"Sənin 2027 proqnozun:";
+    $("text").textContent=F[i];
+    msg="Mənim 2027 proqnozum: "+F[i];
+    $("copy").textContent="Nəticəni kopyala 📋";
+    $("wa").href="https://wa.me/994503937973?text="+encodeURIComponent("Təbrikə görə təşəkkürlər, Mirəli! Yeni ilin mübarək 🎉\n\n"+msg);
+    show("result");
+  },2500);
+}
+$("go").onclick=predict;$("again").onclick=predict;
+$("name").onkeydown=e=>{if(e.key==="Enter")predict()};
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(msg);$("copy").textContent="Kopyalandı ✅"}
+  catch(e){getSelection().selectAllChildren($("text"));$("copy").textContent="Mətn seçildi, özün kopyala"}
+};
+window.claude?.hot?.snapshot?.(()=>({n:$("name").value}));
+const boot=d=>{if(d&&d.n)$("name").value=d.n};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+const c=$("snow"),x=c.getContext("2d");let W,H;
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener("resize",size);
+const P=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.4+.6,s:Math.random()*.0012+.0004,g:Math.random()<.2}));
+(function draw(t){
+  x.clearRect(0,0,W,H);
+  for(const p of P){p.y=(p.y+p.s)%1;x.fillStyle=p.g?"#ffd979cc":"#ffffffaa";x.beginPath();x.arc(p.x*W+Math.sin((t||0)/1500+p.r*5)*12,p.y*H,p.r,0,7);x.fill()}
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
